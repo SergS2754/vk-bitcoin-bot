@@ -1,0 +1,18 @@
+plugins { id 'application' }
+repositories { mavenCentral() }
+dependencies {
+    implementation 'org.springframework.boot:spring-boot-starter:3.3.2'
+    implementation 'com.vk.api:sdk:1.0.16'
+    implementation 'com.google.code.gson:gson:2.10.1'
+    runtimeOnly 'org.postgresql:postgresql:42.7.11'
+}
+application { mainClass = 'com.skillbox.cryptobot.CryptoBotApplication' }
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 17
+}
+tasks.register('integrationTest', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'com.skillbox.cryptobot.BotTest'
+}
